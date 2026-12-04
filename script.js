@@ -1,208 +1,318 @@
 /* =====================================================
    DATA KONTEN — ganti gambar, link, judul, tahun di sini
+   B = alamat dasar gambar ibb.co.com (cukup ganti bagian setelahnya)
    ===================================================== */
-const B = 'https://i.ibb.co.com/';              // basis URL gambar (ImgBB)
-const DESC = {
-  'Feed Instagram':'Desain konten media sosial untuk kebutuhan publikasi, informasi, dan komunikasi visual.',
-  'Poster':'Poster acara dengan fokus pada hierarki informasi, komposisi visual, dan daya tarik audiens.',
-  'Banner':'Desain banner dan media publikasi acara dengan tampilan profesional dan mudah dibaca.',
-  'ID Card':'Desain ID card untuk identitas organisasi, kepanitiaan, dan acara.',
-  'Video':'Video dokumentasi acara yang dirangkai menjadi recap singkat, rapi, dan menarik.'
-};
-// c=kategori, t=judul, y=tahun, tl=tools, r=role, img=gambar, v=link video (opsional)
+const B = 'https://i.ibb.co.com/';
+const YT = id => 'https://www.youtube.com/embed/' + id;
+
+const TOOLS = ['Canva', 'CapCut', 'Lightroom', 'VN'];
+const SKILLS = ['Content Creation', 'Video Editing', 'Feed Instagram Design', 'Poster Design', 'ID Card Design', 'Banner Design',
+  'Social Media Management', 'Photography', 'Videography', 'Event Documentation', 'Reels & TikTok Editing', 'Basic Motion Graphic'];
+
+const FEED_DESC = 'Desain konten media sosial untuk kebutuhan publikasi, informasi, dan komunikasi visual.';
+// c=kategori, t=judul, d=deskripsi, y=tahun, ig=akun, tl=tools, r=role, im=gambar, v=link video
 const WORKS = [
-  {c:'Feed Instagram',t:'Instagram Feed Design',y:'2025',tl:'Canva',r:'Designer',img:'NnWbRvQf/Whats-App-Image-2026-06-10-at-11-06-19.jpg',x:'@paigathering2025, @alquds_arrasyid, @islamiceducationfair2026, @matafpaiumy2025, @baksaf2026'},
-  {c:'Feed Instagram',t:'Instagram Feed Design',y:'2022-2023',tl:'Canva',r:'Designer',img:'Dffj6qy1/Whats-App-Image-2026-06-10-at-11-06-04.jpg',x:'@alqud_arrasyid'},
-  {c:'Feed Instagram',t:'Instagram Feed Design',y:'2022-2023',tl:'Canva',r:'Designer',img:'1Y02gFdT/Whats-App-Image-2026-06-10-at-11-05-38-1.jpg',x:'@himapaiumy'},
-  {c:'Poster',t:'Event Poster Design',tl:'Canva',r:'Designer',img:'BHvtHD22/Cyan-dan-Hijau-Elegan-Kajian-dan-Ceramah-Islam-A4.png'},
-  {c:'Poster',t:'Event Poster Design',tl:'Canva',r:'Designer',img:'jZ6mRQCw/TAMPLATE-POSTER-DIVISI-6.png'},
-  {c:'Poster',t:'Event Poster Design',tl:'Canva',r:'Designer',img:'YqqrZcp/TAMPLATE-POSTER-DIVISI-7.png'},
-  {c:'Poster',t:'Event Poster Design',tl:'Canva',r:'Designer',img:'XfP9sMdF/POSTER-TEMPLATE-2627-7.png'},
-  {c:'Poster',t:'Event Poster Design',tl:'Canva',r:'Designer',img:'pvKW9HK1/AKHIR-PERIODE.png'},
-  {c:'Poster',t:'Social Campaign Poster',y:'2025',tl:'Canva',r:'Designer',img:'v6TK9GKk/TEMPLATE-DESAIN-RPC.png',d:'Desain poster kampanye atau publikasi digital dengan pesan visual yang kuat.'},
-  {c:'Banner',t:'Event Banner & Backdrop',y:'2024',tl:'Canva',r:'Designer',img:'SwJHXYcV/Banner-mbkm.png'},
-  {c:'ID Card',t:'ID Card HIMA PAI UMY',y:'2026-2027',tl:'Canva',r:'Designer',img:'1fk2MVwX/ID-CARD-LANYARD-HIMA-PAI-UMY-5.jpg'},
-  {c:'ID Card',t:'ID Card PAI Gathering',y:'2025',tl:'Canva',r:'Designer',img:'gL81jQFH/ID-CARD-LANYARD-HIMA-PAI-UMY-4.jpg'},
-  {c:'ID Card',t:'ID Card MATAF FSIP 2026',tl:'Canva',r:'Designer',img:'kg4q9RpT/ID-CARD-LANYARD-HIMA-PAI-UMY-3.jpg'},
-  {c:'Video',t:'Company Profile',y:'2024',tl:'CapCut, Lightroom',r:'Videographer & Video Editor',img:'HpKt5zgf/Whats-App-Image-2026-06-10-at-11-17-51.jpg',v:'https://www.youtube.com/embed/kJJopX_UAzQ'},
-  {c:'Video',t:'Company Profile HIMA PAI UMY',y:'2024',tl:'CapCut, Lightroom',r:'Videographer & Video Editor',img:'SDv70qtP/sddefault-1.jpg',v:'https://www.youtube.com/embed/wuH_fImnUFA'}
+  { c: 'Feed Instagram', t: 'Instagram Feed Design', d: FEED_DESC, y: '2025', tl: 'Canva', r: 'Designer',
+    ig: '@paigathering2025, @alquds_arrasyid, @islamiceducationfair2026, @matafpaiumy2025, @baksaf2026',
+    im: ['NnWbRvQf/Whats-App-Image-2026-06-10-at-11-06-19.jpg'] },
+  { c: 'Feed Instagram', t: 'Instagram Feed Design', d: FEED_DESC, y: '2022-2023', tl: 'Canva', r: 'Designer', ig: '@alqud_arrasyid',
+    im: ['Dffj6qy1/Whats-App-Image-2026-06-10-at-11-06-04.jpg'] },
+  { c: 'Feed Instagram', t: 'Instagram Feed Design', d: FEED_DESC, y: '2022-2023', tl: 'Canva', r: 'Designer', ig: '@himapaiumy',
+    im: ['1Y02gFdT/Whats-App-Image-2026-06-10-at-11-05-38-1.jpg'] },
+  { c: 'Poster', t: 'Event Poster Design', tl: 'Canva', r: 'Designer',
+    d: 'Poster acara dengan fokus pada hierarki informasi, komposisi visual, dan daya tarik audiens.',
+    im: ['BHvtHD22/Cyan-dan-Hijau-Elegan-Kajian-dan-Ceramah-Islam-A4.png', 'jZ6mRQCw/TAMPLATE-POSTER-DIVISI-6.png', 'YqqrZcp/TAMPLATE-POSTER-DIVISI-7.png',
+         'XfP9sMdF/POSTER-TEMPLATE-2627-7.png', 'pvKW9HK1/AKHIR-PERIODE.png'] },
+  { c: 'Banner', t: 'Event Banner & Backdrop', y: '2024', tl: 'Canva', r: 'Designer',
+    d: 'Desain banner dan media publikasi acara dengan tampilan profesional dan mudah dibaca.', im: ['SwJHXYcV/Banner-mbkm.png'] },
+  { c: 'Video', t: 'Reels / TikTok Video Editing', tl: 'CapCut', r: 'Video Editor',
+    d: 'Editing video pendek untuk kebutuhan media sosial dengan pacing cepat, caption, dan transisi dinamis.',
+    im: ['yBWDPynY/Whats-App-Image-2026-06-10-at-11-22-31.jpg'] },
+  { c: 'Video', t: 'company profile', y: '2024', tl: 'CapCut, Lightroom', r: 'Videographer & Video Editor',
+    d: 'Video dokumentasi acara yang dirangkai menjadi recap singkat, rapi, dan menarik.',
+    im: ['HpKt5zgf/Whats-App-Image-2026-06-10-at-11-17-51.jpg'], v: YT('kJJopX_UAzQ') },
+  { c: 'Video', t: 'company profile HIMA PAI UMY', y: '2024', tl: 'CapCut, Lightroom', r: 'Videographer & Video Editor',
+    d: 'Video dokumentasi acara yang dirangkai menjadi recap singkat, rapi, dan menarik.',
+    im: ['SDv70qtP/sddefault-1.jpg'], v: YT('wuH_fImnUFA') },
+  { c: 'Poster', t: 'Social Campaign Poster', y: '2025', tl: 'Canva', r: 'Designer',
+    d: 'Desain poster kampanye atau publikasi digital dengan pesan visual yang kuat.', im: ['v6TK9GKk/TEMPLATE-DESAIN-RPC.png'] }
 ];
-const SOCIAL = ['C50jd7BQ/Whats-App-Image-2026-06-10-at-11-06-18-1.jpg','Dffj6qy1/Whats-App-Image-2026-06-10-at-11-06-04.jpg','Q3bf8MJy/Whats-App-Image-2026-06-10-at-11-06-04-1.jpg','1Y02gFdT/Whats-App-Image-2026-06-10-at-11-05-38-1.jpg','f3w8WVn/Whats-App-Image-2026-06-10-at-11-05-38.jpg','yBWDPynY/Whats-App-Image-2026-06-10-at-11-22-31.jpg','rfGPg2c9/FEED-SATUAN-11.png','nNdzMM6r/Feed-HIMA-2526-15.png'];
-const POSTERS = ['sdCs03W5/TEMPLATE-DESAIN-RPC-1.png','jZ6mRQCw/TAMPLATE-POSTER-DIVISI-6.png','YqqrZcp/TAMPLATE-POSTER-DIVISI-7.png','XfP9sMdF/POSTER-TEMPLATE-2627-7.png','pvKW9HK1/AKHIR-PERIODE.png','v6TK9GKk/TEMPLATE-DESAIN-RPC.png','SwJHXYcV/Banner-mbkm.png','wZ6dFG0j/Selamat-Sukses.png','0y4FShD0/BAKSAF-2026-3.png'];
-const IDS = WORKS.filter(w => w.c === 'ID Card');
-// Foto prestasi: tambah/ganti di sini. Caption = keterangan opsional.
-const ACH = [
-  {img:'0p15tYqy/Whats-App-Image-2026-11-24-at-21-24-00-1.jpg',cap:'AICIS 2026'},
-  {img:'QFWGkbf7/Whats-App-Image-2026-11-24-at-21-23-59.jpg',cap:'AICIS 2026'},
-  {img:'Kx3PMnXn/Whats-App-Image-2026-11-24-at-21-24-00.jpg',cap:'AICIS 2026'}
-];
-const AWARD = {name:'AICIS 2026 (Annual International Conference on Islamic, Science, and Society)',org:'Kementerian Agama',year:'2026',
-  desc:'Finalis sekaligus meraih 3 kategori juara di UIN Siber Syekh Nurjati Cirebon:',list:['Sinematografi Terbaik (Juara 2)','Penyuntingan Terbaik (Juara 2)','Paling Kreatif (Juara 2)']};
-// link: YouTube embed / Google Drive / Instagram. Kosongkan ('') untuk pesan "Video link belum ditambahkan."
+
+// ID Card (juga muncul di filter "ID Card" pada Selected Works)
+const IDS = [
+  { t: 'ID CARD HIMA PAI UMY', y: '2026-2027', im: '1fk2MVwX/ID-CARD-LANYARD-HIMA-PAI-UMY-5.jpg' },
+  { t: 'ID CARD PAI GATHERING', y: '2025', im: 'gL81jQFH/ID-CARD-LANYARD-HIMA-PAI-UMY-4.jpg' },
+  { t: 'ID CARD MATAF FSIP 2026', y: '', im: 'kg4q9RpT/ID-CARD-LANYARD-HIMA-PAI-UMY-3.jpg' }  // isi tahun jika sudah ada
+].map(i => ({ ...i, c: 'ID Card', tl: 'Canva', r: 'Designer', d: 'Desain ID card untuk kebutuhan identitas organisasi, kepanitiaan, dan acara.', im: [i.im] }));
+
+const SOCIAL = ['C50jd7BQ/Whats-App-Image-2026-06-10-at-11-06-18-1.jpg', 'Dffj6qy1/Whats-App-Image-2026-06-10-at-11-06-04.jpg',
+  'Q3bf8MJy/Whats-App-Image-2026-06-10-at-11-06-04-1.jpg', '1Y02gFdT/Whats-App-Image-2026-06-10-at-11-05-38-1.jpg',
+  'f3w8WVn/Whats-App-Image-2026-06-10-at-11-05-38.jpg', 'yBWDPynY/Whats-App-Image-2026-06-10-at-11-22-31.jpg'];
+
+const POSTER = ['sdCs03W5/TEMPLATE-DESAIN-RPC-1.png', 'jZ6mRQCw/TAMPLATE-POSTER-DIVISI-6.png', 'YqqrZcp/TAMPLATE-POSTER-DIVISI-7.png',
+  'XfP9sMdF/POSTER-TEMPLATE-2627-7.png', 'pvKW9HK1/AKHIR-PERIODE.png', 'v6TK9GKk/TEMPLATE-DESAIN-RPC.png', 'rfGPg2c9/FEED-SATUAN-11.png',
+  'nNdzMM6r/Feed-HIMA-2526-15.png', 'SwJHXYcV/Banner-mbkm.png', 'wZ6dFG0j/Selamat-Sukses.png', '0y4FShD0/BAKSAF-2026-3.png'];
+
+// Foto prestasi: tambah/hapus baris sesuai kebutuhan (hapus satu untuk menampilkan lebih sedikit)
+const ACH_CAP = 'AICIS 2026 — Kementerian Agama, 2026. Finalis dan 3 kategori Juara 2.';
+const ACH = ['0p15tYqy/Whats-App-Image-2026-11-24-at-21-24-00-1.jpg', 'QFWGkbf7/Whats-App-Image-2026-11-24-at-21-23-59.jpg',
+  'Kx3PMnXn/Whats-App-Image-2026-11-24-at-21-24-00.jpg'];
+
+// Video: v = link (YouTube embed / Instagram / Google Drive). Kosongkan untuk pesan "Video link belum ditambahkan."
 const VIDEOS = [
-  {t:'Company Profile',type:'YouTube',dur:'14 seconds',tl:'CapCut',link:'https://www.youtube.com/embed/kJJopX_UAzQ',img:'HpKt5zgf/Whats-App-Image-2026-06-10-at-11-17-51.jpg'},
-  {t:'Company Profile HIMA PAI UMY',type:'YouTube',dur:'14 seconds',tl:'CapCut',link:'https://www.youtube.com/embed/wuH_fImnUFA',img:'SDv70qtP/sddefault-1.jpg'},
-  {t:'Event Documentation Recap',type:'Event Recap Instagram Reels / TikTok',dur:'30–60 seconds',tl:'CapCut',link:'https://www.instagram.com/reel/DbVzlXgPhvP/',img:'pvznfX0h/Whats-App-Image-2026-11-24-at-21-42-13.jpg'},
-  {t:'Event Video',type:'Vlog / Content Creation',dur:'1–3 minutes',tl:'CapCut',link:'https://drive.google.com/file/d/1bAjW0BRxdMxmL5_YAJ112edShH0DX3FI/view?usp=drivesdk',img:'WNzr4CWy/Blue-Minimalist-Solitude-You-Tube-Thumbnail.jpg'},
-  {t:'Event Documentation Recap',type:'Event Recap Instagram Reels / TikTok',dur:'30–60 seconds',tl:'CapCut',link:'https://drive.google.com/drive/folders/1u9L5pC3IxnErhedTaRdsUftI0dewoQA3?usp=drive_link',img:'WvnYt25b/Whats-App-Image-2026-11-24-at-22-15-29.jpg'},
-  {t:'Event Documentation Recap',type:'Event Recap Instagram Reels / TikTok',dur:'30–60 seconds',tl:'CapCut',link:'https://drive.google.com/drive/folders/18dQpAgNVMO4ritBUMl1h5ajR6NooxtGk?usp=sharing',img:'qY4GDCS4/Whats-App-Image-2026-11-24-at-22-15-29-1.jpg'}
+  { t: 'COMPANY PROFILE', k: 'Youtube', du: '14 seconds', tl: 'CapCut', im: 'HpKt5zgf/Whats-App-Image-2026-06-10-at-11-17-51.jpg', v: YT('kJJopX_UAzQ') },
+  { t: 'COMPANY PROFILE HIMA PAI UMY', k: 'Youtube', du: '14 seconds', tl: 'CapCut', im: 'SDv70qtP/sddefault-1.jpg', v: YT('wuH_fImnUFA') },
+  { t: 'Event Documentation Recap', k: 'Event Recap Instagram Reels / TikTok', du: '30–60 seconds', tl: 'CapCut', im: 'pvznfX0h/Whats-App-Image-2026-11-24-at-21-42-13.jpg',
+    v: 'https://www.instagram.com/reel/DbVzlXgPhvP/?gwpx=eWtoZ3BzOWhycHBq' },
+  { t: 'event video', k: 'Vlog / Content Creation', du: '1–3 minutes', tl: 'CapCut', im: 'WNzr4CWy/Blue-Minimalist-Solitude-You-Tube-Thumbnail.jpg',
+    v: 'https://drive.google.com/file/d/1bAjW0BRxdMxmL5_YAJ112edShH0DX3FI/view?usp=drivesdk' },
+  { t: 'Event Documentation Recap', k: 'Event Recap Instagram Reels / TikTok', du: '30–60 seconds', tl: 'CapCut', im: 'WvnYt25b/Whats-App-Image-2026-11-24-at-22-15-29.jpg',
+    v: 'https://drive.google.com/drive/folders/1u9L5pC3IxnErhedTaRdsUftI0dewoQA3?usp=drive_link' },
+  { t: 'Event Documentation Recap', k: 'Event Recap Instagram Reels / TikTok', du: '30–60 seconds', tl: 'CapCut', im: 'qY4GDCS4/Whats-App-Image-2026-11-24-at-22-15-29-1.jpg',
+    v: 'https://drive.google.com/drive/folders/18dQpAgNVMO4ritBUMl1h5ajR6NooxtGk?usp=sharing' }
 ];
-const EXPERTISE = [
-  ['🎬','Video Editing','Mengedit video pendek, dokumentasi acara, vlog, reels, dan konten media sosial.'],
-  ['✨','Content Creation','Membuat konsep dan produksi konten untuk Instagram, TikTok, dan publikasi digital.'],
-  ['🎨','Visual Design','Membuat desain feed, poster, id card, banner, dan kebutuhan publikasi visual.'],
-  ['📱','Social Media','Mengelola konten, publikasi, dan komunikasi visual untuk organisasi maupun acara.']
+
+// Logo (nama tampil, file)
+const LOGOS = [
+  ['Mkf1SG9x/Logo-Proyek.png', 'Logo Proyek'],
+  ['XZCNdn5c/Logo-Mapro-25.png', 'Logo Mapro 25'],
+  ['8DSy0GG9/Vertikal-6.png', 'Logo Vertikal 6']
 ];
-const TOOLS = ['Canva','CapCut','Lightroom','VN'];
-const SKILLS = ['Content Creation','Video Editing','Feed Instagram Design','Poster Design','ID Card Design','Banner Design','Social Media Management','Photography','Videography','Event Documentation','Reels & TikTok Editing','Basic Motion Graphic'];
-const MOTION = [
-  ['Aa','Dynamic Caption','Caption dinamis untuk membuat video lebih mudah dipahami.'],
-  ['⌁','Text Animation','Animasi teks sederhana untuk menonjolkan informasi penting.'],
-  ['▭','Lower Third','Elemen nama/judul pembicara untuk video talking-head atau dokumentasi.'],
-  ['♫','Social Media Motion','Elemen gerak sederhana untuk reels, TikTok, dan konten promosi.']
+
+// Foto project (21 foto)
+const PHOTOS = [
+  'PGjQBqVQ/IMG-1690-2.png',
+  'xSWd4fmK/IMG-1689.png',
+  'gb1CSXwX/IMG-1688.png',
+  'GfNC9V8w/IMG-1687.png',
+  'm5JXWwTW/IMG-1686.png',
+  'GQDrQZ6H/IMG-1685.png',
+  'd0Y5bGRL/IMG-1684.png',
+  'G37LXsRt/IMG-1682.png',
+  '6c5SJBjz/IMG-1681.png',
+  'pvsvfRZ8/IMG-1680.png',
+  'B5NWrBWn/IMG-1671.jpg',
+  '23pVPCfn/IMG-1670.jpg',
+  'ks2fkM9W/Peragaan-Busana-di-Mal-Berkilau.png',
+  'Mx98Rdb2/Peragaan-Busana-di-Atrium-Malam.png',
+  'G1CMFRg/IMG-1660.jpg',
+  'Hf6Dk96D/IMG-1692.png',
+  'TBt3btrF/IMG-1673.jpg',
+  'N2LMg3B7/3-DA07278-AFF9-4-D63-9-FF2-228-F40-C751-B1.jpg',
+  '1tC2XSgs/48-ED4-DDE-067-D-46-ED-B9-FB-125-A4-EE58-EBF.jpg',
+  'wFKGxc4R/502-D5-BC5-098-B-4799-9-BCD-46-EF56-A9-E6-E5.jpg',
+  'rKtkCgp6/IMG-2851-VSCO.jpg'
 ];
+
+// Dokumentasi saat bekerja / berkegiatan. Tambah foto: { im: 'KODE/file.jpg', k: 'nama kegiatan (opsional)', cap: 'keterangan (opsional)' }
+const DOCS = [
+  'gFD7rnGY/b1745783-09cf-4cc7-bc81-d9f91a9506a2-VSCO.jpg',
+  'S4DcPdwP/F5495-C7-B-043-E-46-FC-9531-56207-F2-A9733.jpg',
+  'CCFRcqf/IMG-2789-VSCO.jpg',
+  '1fBFHy4Y/IMG-1672.jpg',
+  'jktJkBPS/IMG-1677.jpg',
+  'GfRt3cNH/IMG-1678.jpg',
+  'svZtS7hp/Whats-App-Image-2026-12-05-at-02-29-27.jpg',
+  's4MSpkM/Whats-App-Image-2026-12-05-at-02-30-09.jpg',
+  'jPb7xFM2/Whats-App-Image-2026-12-05-at-02-29-40.jpg'
+].map(im => ({ im, k: '', cap: '' }));
+
 const EXP = [
-  ['Freelance Content Creator','Videographer, Photographer, Content Creation, Vlogging, Producing','Membuat dan mengolah konten visual berupa foto, video, vlog, serta dokumentasi kegiatan. Bertanggung jawab dalam proses pengambilan gambar, editing, penyusunan konsep konten, dan produksi materi visual untuk kebutuhan media sosial.'],
-  ['Duta Qur’an Indonesia','Tim Media Lembaga','Mendukung kebutuhan publikasi dan dokumentasi lembaga melalui pembuatan konten media, pengelolaan materi visual, serta penyusunan konten untuk komunikasi digital.'],
-  ['Al-Quds Ar-Rasyid','Sekretaris Lembaga, Tim Media, Social Media Handler','Mengelola konten media sosial, membantu kebutuhan administrasi organisasi, serta terlibat dalam publikasi kegiatan dan dokumentasi visual lembaga.'],
-  ['Baksaf 2025–2026','Medkom / Media Komunikasi','Terlibat dalam tim media komunikasi untuk mendukung publikasi, dokumentasi, dan penyampaian informasi kegiatan melalui media sosial.'],
-  ['Mataf PAI 2025','Medkom / Media Komunikasi','Mendukung kebutuhan konten, dokumentasi, dan publikasi kegiatan melalui media digital.'],
-  ['Islamic Education Fair','Medkom / Media Komunikasi','Membantu proses dokumentasi dan publikasi acara, termasuk pengolahan materi visual untuk kebutuhan media sosial.'],
-  ['PAI Gathering','Medkom / Media Komunikasi','Terlibat dalam dokumentasi dan publikasi kegiatan, serta mendukung kebutuhan komunikasi visual acara.']
+  ['Freelance Content Creator', 'Videographer, Photographer, Content Creation, Vlogging, Producing', 'Membuat dan mengolah konten visual berupa foto, video, vlog, serta dokumentasi kegiatan. Bertanggung jawab dalam proses pengambilan gambar, editing, penyusunan konsep konten, dan produksi materi visual untuk kebutuhan media sosial.'],
+  ['Duta Qur’an Indonesia', 'Tim Media Lembaga', 'Mendukung kebutuhan publikasi dan dokumentasi lembaga melalui pembuatan konten media, pengelolaan materi visual, serta penyusunan konten untuk komunikasi digital.'],
+  ['Al-Quds Ar-Rasyid', 'Sekretaris Lembaga, Tim Media, Social Media Handler', 'Mengelola konten media sosial, membantu kebutuhan administrasi organisasi, serta terlibat dalam publikasi kegiatan dan dokumentasi visual lembaga.'],
+  ['Baksaf 2025–2026', 'Medkom / Media Komunikasi', 'Terlibat dalam tim media komunikasi untuk mendukung publikasi, dokumentasi, dan penyampaian informasi kegiatan melalui media sosial.'],
+  ['Mataf PAI 2025', 'Medkom / Media Komunikasi', 'Mendukung kebutuhan konten, dokumentasi, dan publikasi kegiatan melalui media digital.'],
+  ['Islamic Education Fair', 'Medkom / Media Komunikasi', 'Membantu proses dokumentasi dan publikasi acara, termasuk pengolahan materi visual untuk kebutuhan media sosial.'],
+  ['PAI Gathering', 'Medkom / Media Komunikasi', 'Terlibat dalam dokumentasi dan publikasi kegiatan, serta mendukung kebutuhan komunikasi visual acara.']
 ];
 
 /* =====================================================
    HELPER
    ===================================================== */
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const src = p => p.startsWith('http') ? p : B + p;
-const img = (p, alt) => `<img src="${src(p)}" alt="${esc(alt)}" loading="lazy">`;
-const meta = a => `<div class="meta">${a.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join('')}</div>`;
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const img = (p, alt) => `<img src="${B + p}" alt="${alt}" loading="lazy">`;
+
+/* Fallback gambar: tampilkan teks "Image not available" jika gagal dimuat */
+document.addEventListener('error', e => {
+  if (e.target.tagName === 'IMG') { e.target.style.display = 'none'; e.target.parentElement.classList.add('noimg'); }
+}, true);
 
 /* =====================================================
-   RENDER SECTION
+   RENDER KONTEN
    ===================================================== */
-$('#expertise').innerHTML = EXPERTISE.map(e => `<div class="card exp-card reveal"><span class="ico">${e[0]}</span><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
-$('#tools').innerHTML = TOOLS.map(t => `<span class="pill t">${t}</span>`).join('');
-$('#skillpills').innerHTML = SKILLS.map(s => `<span class="pill">${esc(s)}</span>`).join('');
-$('#marquee').innerHTML = [...TOOLS, ...SKILLS, ...TOOLS, ...SKILLS].map(s => `<span>${esc(s)}</span>`).join('');   // diduplikasi agar loop mulus
+// Marquee tools & skills (daftar digandakan agar loop mulus)
+const mq = [...TOOLS, ...SKILLS].map(s => `<span>${s}</span>`).join('');
+$('#marquee').innerHTML = `<div class="mtrack">${mq}${mq}</div>`;
+$('#tools').innerHTML = TOOLS.map(t => `<span>${t}</span>`).join('');
+$('#skillList').innerHTML = SKILLS.map(t => `<span>${t}</span>`).join('');
 
-// Selected Works + filter
-const cats = ['All','Feed Instagram','Poster','Banner','ID Card','Video'];
-$('#filters').innerHTML = cats.map((c,i) => `<button class="${i?'':'on'}" data-c="${c}">${c}</button>`).join('');
-function workCard(w, i) {
-  return `<article class="card reveal ${w.v?'vid':''}" data-c="${w.c}">
-    <div class="thumb" data-i="${i}">${img(w.img, w.t)}</div>
-    <div class="body"><span class="tag">${w.c}</span><h3>${esc(w.t)}</h3>
-    <p>${esc(w.d || DESC[w.c])}</p>${w.x ? `<p><small>${esc(w.x)}</small></p>` : ''}
-    ${meta([w.y, w.tl, w.r])}<button class="btn dark" data-i="${i}">${w.v ? 'Watch Video' : 'View Project'}</button></div></article>`;
+// Kartu karya
+const ALL = [...WORKS, ...IDS];
+const card = (w, i) => `
+<article class="card rev" data-cat="${w.c}">
+  <button class="thumb" data-w="${i}" aria-label="View Project: ${w.t}">${img(w.im[0], w.t)}<span class="ov">View Project</span>
+  ${w.im.length > 1 ? `<em class="cnt">${w.im.length} gambar</em>` : ''}</button>
+  <div class="cbody"><small>${w.c}</small><h3>${w.t}</h3><p>${w.d}</p>${w.ig ? `<p class="ig">Instagram project: ${w.ig}</p>` : ''}
+    <ul class="meta">${w.y ? `<li>${w.y}</li>` : ''}<li>Tools: ${w.tl}</li><li>Role: ${w.r}</li></ul>
+    <button class="btn ghost sm" data-w="${i}">View Project</button></div>
+</article>`;
+$('#workGrid').innerHTML = ALL.map(card).join('');
+
+// ID Card (khusus section ID Card)
+$('#idGrid').innerHTML = IDS.map((w, i) => `
+<article class="card rev">
+  <button class="thumb" data-g="id" data-i="${i}" aria-label="Perbesar ${w.t}">${img(w.im[0], w.t)}<span class="ov">Lihat Desain</span></button>
+  <div class="cbody"><small>ID Card</small><h3>${w.t}</h3>
+    <ul class="meta">${w.y ? `<li>${w.y}</li>` : ''}<li>Tools: Canva</li><li>Role: Designer</li></ul></div>
+</article>`).join('');
+
+// Galeri masonry
+const gal = (arr, g, alt, cap) => arr.map((p, i) =>
+  `<figure class="rev"><button data-g="${g}" data-i="${i}" aria-label="Perbesar ${alt} ${i + 1}">${img(p, alt + ' ' + (i + 1))}</button></figure>`).join('');
+$('#socialGrid').innerHTML = gal(SOCIAL, 'social', 'Desain feed Instagram');
+$('#posterGrid').innerHTML = gal(POSTER, 'poster', 'Desain poster dan banner');
+$('#achGrid').innerHTML = gal(ACH, 'ach', 'Foto prestasi AICIS 2026');
+
+// Video
+$('#videoGrid').innerHTML = VIDEOS.map((v, i) => `
+<article class="card rev">
+  <button class="thumb" data-v="${i}" aria-label="Watch Video: ${v.t}">${img(v.im, 'Thumbnail ' + v.t)}<span class="play">▶</span></button>
+  <div class="cbody"><small>${v.k}</small><h3>${v.t}</h3>
+    <ul class="meta"><li>${v.du}</li><li>Tools: ${v.tl}</li></ul>
+    <button class="btn primary sm" data-v="${i}">Watch Video</button></div>
+</article>`).join('');
+
+// Timeline pengalaman
+$('#timeline').innerHTML = EXP.map(e => `
+<article class="tl glass rev"><h3>${e[0]}</h3><p class="role2">Role: ${e[1]}</p><p>${e[2]}</p></article>`).join('');
+
+// Logo & foto project
+$('#logoGrid').innerHTML = LOGOS.map(([p, n], i) =>
+  `<figure class="rev"><button data-g="logo" data-i="${i}" aria-label="Perbesar ${n}">${img(p, n)}</button><figcaption>${n}</figcaption></figure>`).join('');
+$('#photoGrid').innerHTML = gal(PHOTOS, 'photo', 'Foto project');
+
+// Dokumentasi: filter muncul hanya jika foto punya nama kegiatan (k) berbeda
+let docFilter = 'All';
+const visibleDocs = () => DOCS.filter(d => docFilter === 'All' || d.k === docFilter);
+function renderDocs() {
+  const tags = [...new Set(DOCS.map(d => d.k).filter(Boolean))];
+  $('#docFilters').innerHTML = tags.length > 1 ? ['All', ...tags].map(t => `<button class="${t === docFilter ? 'on' : ''}" data-df="${t}">${t === 'All' ? 'Semua' : t}</button>`).join('') : '';
+  const list = visibleDocs();
+  $('#docGrid').innerHTML = list.map((d, i) => `<figure class="rev in"><button data-g="doc" data-i="${i}" aria-label="Perbesar dokumentasi ${i + 1}">${img(d.im, 'Dokumentasi kerja ' + (i + 1))}</button>
+    ${d.k || d.cap ? `<figcaption>${d.k ? `<b>${d.k}</b>` : ''}${d.cap || ''}</figcaption>` : ''}</figure>`).join('');
 }
-$('#workGrid').innerHTML = WORKS.map(workCard).join('');
-$('#workGrid').addEventListener('click', e => {
-  const el = e.target.closest('[data-i]'); if (!el) return;
-  const w = WORKS[el.dataset.i];
-  w.v ? openVideo(w.v) : openLightbox(w.img, w.t);
+$('#docFilters').addEventListener('click', e => {
+  const b = e.target.closest('[data-df]'); if (!b) return;
+  docFilter = b.dataset.df; renderDocs();
 });
+
+/* =====================================================
+   FILTER PORTOFOLIO (transisi fade)
+   ===================================================== */
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('#workGrid .card').forEach(card => {
-    const show = b.dataset.c === 'All' || card.dataset.c === b.dataset.c;
-    if (show) { card.classList.remove('hide'); requestAnimationFrame(() => card.classList.remove('fade')); }
-    else { card.classList.add('fade'); setTimeout(() => card.classList.add('hide'), 300); }   // fade lalu sembunyikan
+  $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
+  $$('#workGrid .card').forEach(c => {
+    const show = b.dataset.f === 'All' || c.dataset.cat === b.dataset.f;
+    clearTimeout(c._t);
+    if (show) { c.hidden = false; c.classList.add('in'); requestAnimationFrame(() => c.classList.remove('out')); }
+    else { c.classList.add('out'); c._t = setTimeout(() => c.hidden = true, 300); }
   });
 });
 
-// Galeri masonry
-const gallery = (id, items) => $(id).innerHTML = items.map(it => {
-  const o = typeof it === 'string' ? {img: it} : it;
-  return `<figure class="reveal" data-img="${o.img}" data-cap="${esc(o.cap||'')}">${img(o.img, o.cap || 'Karya Muadzinul Ummah')}</figure>`;
-}).join('');
-gallery('#socialGrid', SOCIAL); gallery('#posterGrid', POSTERS); gallery('#achGrid', ACH);
-document.querySelectorAll('.masonry').forEach(m => m.addEventListener('click', e => {
-  const f = e.target.closest('figure'); if (f) openLightbox(f.dataset.img, f.dataset.cap);
-}));
-
-// ID Card
-$('#idGrid').innerHTML = IDS.map(w => `<article class="card idc reveal"><div class="thumb" data-img="${w.img}" data-cap="${esc(w.t)}">${img(w.img, w.t)}</div>
-  <div class="body"><span class="tag">ID Card</span><h3>${esc(w.t)}</h3>${meta([w.y, w.tl, 'Role: ' + w.r])}</div></article>`).join('');
-$('#idGrid').addEventListener('click', e => {
-  const t = e.target.closest('.thumb'); if (t) openLightbox(t.dataset.img, t.dataset.cap);
+/* =====================================================
+   MODAL: LIGHTBOX GAMBAR + VIDEO
+   ===================================================== */
+const modal = $('#modal'), mbody = $('#mbody');
+let list = [], idx = 0;
+const GROUPS = {
+  social: () => SOCIAL.map(p => [p, 'Social Media Design']),
+  poster: () => POSTER.map(p => [p, 'Poster & Banner Design']),
+  id: () => IDS.map(w => [w.im[0], `${w.t}${w.y ? ' — ' + w.y : ''}`]),
+  ach: () => ACH.map(p => [p, ACH_CAP]),
+  doc: () => visibleDocs().map(d => [d.im, [d.k, d.cap].filter(Boolean).join(' — ') || 'Dokumentasi kerja']),
+  logo: () => LOGOS.map(([p, n]) => [p, n]),
+  photo: () => PHOTOS.map(p => [p, 'Foto project'])
+};
+function openModal() { modal.hidden = false; document.body.style.overflow = 'hidden'; }
+function closeModal() { modal.hidden = true; mbody.innerHTML = ''; document.body.style.overflow = ''; }
+function showImg() {
+  const [p, cap] = list[idx];
+  mbody.innerHTML = `${img(p, cap)}<p>${cap}${list.length > 1 ? ` (${idx + 1}/${list.length})` : ''}</p>`;
+  $('#mprev').style.display = $('#mnext').style.display = list.length > 1 ? '' : 'none';
+}
+function openLightbox(items, i) { list = items; idx = i; showImg(); openModal(); }
+function openVideo(v, title) {
+  $('#mprev').style.display = $('#mnext').style.display = 'none';
+  if (!v) { mbody.innerHTML = '<p>Video link belum ditambahkan.</p>'; return openModal(); }
+  let src = v;
+  if (/instagram\.com\/reel\//.test(v)) src = v.split('?')[0] + 'embed';
+  else if (/drive\.google\.com\/file\//.test(v)) src = v.replace(/\/view.*$/, '/preview');
+  const embeddable = /youtube\.com\/embed|instagram\.com\/reel|drive\.google\.com\/file/.test(v);
+  mbody.innerHTML = (embeddable ? `<iframe src="${src}" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>` : '')
+    + `<p><a class="btn primary sm" href="${v.replace('/embed/', '/watch?v=')}" target="_blank" rel="noopener">Buka di tab baru</a></p>`;
+  openModal();
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-w]'), g = e.target.closest('[data-g]'), v = e.target.closest('[data-v]');
+  if (w) { const x = ALL[+w.dataset.w]; x.v ? openVideo(x.v, x.t) : openLightbox(x.im.map(p => [p, x.t]), 0); }
+  else if (g) openLightbox(GROUPS[g.dataset.g](), +g.dataset.i);
+  else if (v) { const x = VIDEOS[+v.dataset.v]; openVideo(x.v, x.t); }
+});
+const step = d => { if (list.length > 1 && !mbody.querySelector('iframe')) { idx = (idx + d + list.length) % list.length; showImg(); } };
+$('#mprev').onclick = () => step(-1); $('#mnext').onclick = () => step(1);
+$('#mclose').onclick = closeModal;
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') closeModal(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1);
 });
 
-// Prestasi
-$('#award').innerHTML = `<h3>${esc(AWARD.name)}</h3><p>${AWARD.org} · ${AWARD.year}</p><p>${AWARD.desc}</p><ul>${AWARD.list.map(l => `<li>${l}</li>`).join('')}</ul>`;
+/* =====================================================
+   NAVBAR: hamburger, sticky, link aktif, smooth scroll
+   ===================================================== */
+const nav = $('#nav'), menu = $('#menu'), burger = $('#burger'), totop = $('#totop');
+burger.onclick = () => {
+  const o = menu.classList.toggle('open'); burger.classList.toggle('open', o); burger.setAttribute('aria-expanded', o);
+};
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.classList.remove('open'); } });
+totop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
-// Video
-$('#videoGrid').innerHTML = VIDEOS.map((v,i) => `<article class="card vid reveal"><div class="thumb" data-v="${i}">${img(v.img, v.t)}</div>
-  <div class="body"><span class="tag">${esc(v.type)}</span><h3>${esc(v.t)}</h3><p>${DESC.Video}</p>${meta([v.dur, v.tl])}
-  <button class="btn dark" data-v="${i}">Watch Video</button></div></article>`).join('');
-$('#videoGrid').addEventListener('click', e => {
-  const el = e.target.closest('[data-v]'); if (el) openVideo(VIDEOS[el.dataset.v].link);
-});
-
-// Motion & Experience
-$('#motionGrid').innerHTML = MOTION.map(m => `<div class="card exp-card reveal"><span class="ico">${m[0]}</span><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
-$('#timeline').innerHTML = EXP.map(x => `<div class="tl reveal"><h3>${esc(x[0])}</h3><div class="r">${esc(x[1])}</div><p>${esc(x[2])}</p></div>`).join('');
+addEventListener('scroll', () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle('stuck', y > 30);
+  totop.classList.toggle('show', y > 600);
+  $('#progress').style.width = (y / h * 100) + '%';
+}, { passive: true });
 
 /* =====================================================
-   MODAL: LIGHTBOX & VIDEO
+   SCROLL REVEAL + LINK NAV AKTIF
    ===================================================== */
-function openLightbox(p, cap) {
-  $('#lbImg').src = src(p); $('#lbImg').alt = cap || 'Karya'; $('#lbCap').textContent = cap || '';
-  $('#lightbox').classList.add('open');
-}
-// Ubah link biasa jadi link embed bila memungkinkan
-function toEmbed(l) {
-  if (l.includes('youtube.com/embed')) return l;
-  const d = l.match(/drive\.google\.com\/file\/d\/([^/]+)/); if (d) return `https://drive.google.com/file/d/${d[1]}/preview`;
-  const r = l.match(/instagram\.com\/reel\/([^/?]+)/); if (r) return `https://www.instagram.com/reel/${r[1]}/embed`;
-  return null;                                   // folder Drive, TikTok, dll → tombol buka link
-}
-function openVideo(link) {
-  const box = $('#vbox');
-  if (!link) box.innerHTML = '<p>Video link belum ditambahkan.</p>';
-  else {
-    const e = toEmbed(link);
-    box.innerHTML = (e ? `<iframe src="${e}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`
-                       : '<p>Video ini dibuka di tab baru.</p>') +
-      (e ? '' : `<a class="btn" target="_blank" rel="noopener" href="${link}">Buka Video</a>`);
-  }
-  $('#vmodal').classList.add('open');
-}
-function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); $('#vbox').innerHTML = ''; }
-document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => {
-  if (e.target === m || e.target.classList.contains('close')) closeModals();
-}));
-document.addEventListener('keydown', e => e.key === 'Escape' && closeModals());
-
-/* =====================================================
-   NAVBAR, SCROLL, ANIMASI
-   ===================================================== */
-const burger = $('#burger'), menu = $('#menu');
-burger.onclick = () => { burger.classList.toggle('open'); menu.classList.toggle('open'); };
-menu.addEventListener('click', e => { if (e.target.tagName === 'A') { burger.classList.remove('open'); menu.classList.remove('open'); } });  // smooth scroll lewat CSS
-
-const totop = $('#totop');
-addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 600), {passive: true});
-totop.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
-
-// Scroll reveal
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-}), {threshold: .12});
-document.querySelectorAll('.reveal, .title').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+}), { threshold: .12 });
+$$('.rev').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 
-// Cursor-style element (hanya perangkat dengan mouse)
+renderDocs();
+const links = $$('.menu a');
+const so = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('section[id]').forEach(s => so.observe(s));
+
+/* =====================================================
+   EFEK INTERAKTIF: cursor glow + tilt foto hero
+   ===================================================== */
 const cur = $('#cursor');
-addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
-document.addEventListener('mouseover', e => {
-  const big = e.target.closest('a,button,.thumb,figure');
-  cur.style.width = cur.style.height = big ? '46px' : '22px';
-});
-
-// Fallback gambar gagal dimuat
-document.addEventListener('error', e => {
-  if (e.target.tagName === 'IMG') { e.target.style.display = 'none'; e.target.parentElement.classList.add('fail'); }
-}, true);
+addEventListener('mousemove', e => { cur.style.opacity = 1; cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+const tilt = $('#tilt');
+if (tilt && matchMedia('(hover:hover)').matches) {
+  const hv = $('.hero-visual');
+  hv.addEventListener('mousemove', e => {
+    const r = hv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    tilt.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+  });
+  hv.addEventListener('mouseleave', () => tilt.style.transform = '');
+}
